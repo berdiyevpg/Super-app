@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1028">
+<title>Super App</title>
+<style>
+:root{--bg1:#0A1028;--bg2:#060918;--card:#161B22;--card2:#1F293D;--text:#fff;--muted:#94A3B8;--brand:#00F2FE;--accent:#00FF87;--line:rgba(0,242,254,.22);--danger:#FF3B5C;--onbrand:#001F24}
+:root[data-theme=light]{--bg1:#F1F5FF;--bg2:#E6ECFF;--card:#fff;--card2:#EEF2FF;--text:#0B0F19;--muted:#475569;--brand:#0E7490;--accent:#059669;--line:rgba(14,116,144,.25);--onbrand:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;color:var(--text);font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;margin:6px 0}
+input:focus,textarea:focus{border-color:var(--brand)}
+textarea{resize:vertical;min-height:80px}
+.btn{background:var(--brand);color:var(--onbrand);border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;width:100%;margin:6px 0}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.sm{width:auto;padding:8px 14px;margin:0}
+.link{background:none;border:0;color:var(--brand);cursor:pointer;padding:8px;width:100%}
+.hide{display:none!important}
+.center{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.logo{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#7F00FF,#00B4DB,#00FF87);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#fff;margin:0 auto 10px}
+h1{margin:0 0 4px;text-align:center;font-size:22px}
+.sub{color:var(--muted);text-align:center;margin:0 0 16px}
+.or{text-align:center;color:var(--muted);margin:10px 0;font-size:13px}
+.gbtn{background:#fff;color:#222;border:0;border-radius:12px;padding:12px;width:100%;font-weight:700;display:flex;gap:10px;align-items:center;justify-content:center;cursor:pointer}
+#app{max-width:680px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+header .tab{flex:1;color:var(--accent);font-family:ui-monospace,monospace;font-size:14px}
+.ib{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;width:40px;height:40px;cursor:pointer;font-size:18px;flex:none}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7F00FF,#00B4DB);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;overflow:hidden;flex:none;cursor:pointer}
+.av img{width:100%;height:100%;object-fit:cover}
+main{flex:1;overflow-y:auto;padding:0 14px 90px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;padding:9px 0 7px;color:var(--muted);cursor:pointer;font-size:11px}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.hero{background:linear-gradient(135deg,rgba(127,0,255,.45),rgba(0,180,219,.35));border:1px solid var(--line);border-radius:18px;padding:18px;margin:6px 0 10px}
+.hero small{font-family:ui-monospace,monospace;color:var(--accent)}
+.hero h2{margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--brand)}
+.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer}
+.feat i{font-style:normal;font-size:26px;display:block;margin-bottom:6px}
+.feat small{color:var(--muted);font-family:ui-monospace,monospace}
+.lbl{color:var(--muted);font-family:ui-monospace,monospace;margin:14px 2px 4px;font-size:13px}
+.post .top{display:flex;gap:10px;align-items:center}
+.post .av{width:36px;height:36px}
+.post .time{color:var(--muted);font-size:12px}
+.post img.pi{width:100%;border-radius:12px;margin-top:8px;max-height:460px;object-fit:cover}
+.tags{color:var(--brand);margin-top:4px}
+.acts{display:flex;gap:18px;margin-top:10px;color:var(--muted)}
+.acts button{background:none;border:0;cursor:pointer;color:var(--muted);font-size:15px;padding:4px}
+.acts .liked{color:#E53935}
+.fab{position:fixed;right:max(18px,calc(50% - 322px));bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:0;background:var(--brand);color:var(--onbrand);font-size:28px;z-index:6;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.row .m{flex:1;min-width:0}
+.row .l{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.sel{background:rgba(0,242,254,.12)}
+.page{position:fixed;inset:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));z-index:20;display:flex;flex-direction:column;max-width:680px;margin:0 auto}
+.page .hd{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line)}
+.page .hd b{flex:1}
+.page .bd{flex:1;overflow-y:auto;padding:12px 14px}
+.msgs{display:flex;flex-direction:column;gap:6px}
+.bub{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--card2);align-self:flex-start;word-break:break-word;white-space:pre-wrap}
+.bub.me{align-self:flex-end;background:var(--brand);color:var(--onbrand)}
+.bub.sel{outline:2px solid var(--accent)}
+.bub img{max-width:100%;border-radius:10px;display:block;cursor:zoom-in}
+.bub small{display:block;opacity:.6;font-size:10px;text-align:right;margin-top:2px}
+.compose{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);align-items:center}
+.compose input{margin:0}
+.selbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card2);border-bottom:1px solid var(--line)}
+.selbar span{flex:1}
+.back{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.back.mid{align-items:center;padding:16px}
+.sheet{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:680px;max-height:80%;display:flex;flex-direction:column;padding:16px}
+.back.mid .sheet{border-radius:20px;max-width:420px;max-height:90%;overflow:auto}
+.sheet h3{margin:0 0 8px}
+.sheet .list{overflow-y:auto;flex:1}
+.cm{padding:8px 0;border-bottom:1px solid var(--line)}
+.cm b{color:var(--brand)}
+.bal{font-size:28px;font-weight:800;color:var(--accent);text-align:center}
+.drawer{position:fixed;inset:0;z-index:30}
+.drawer .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.drawer .pn{position:absolute;left:0;top:0;bottom:0;width:80%;max-width:310px;background:var(--card);padding:calc(18px + env(safe-area-inset-top)) 14px 14px;overflow-y:auto;display:flex;flex-direction:column}
+.drawer .it{padding:13px 8px;border-radius:10px;cursor:pointer}
+.drawer .it:active{background:var(--card2)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:60;max-width:90%;text-align:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{padding:8px 14px;border-radius:20px;border:1px solid var(--line);cursor:pointer;background:var(--card2)}
+.chip.on{background:var(--brand);color:var(--onbrand)}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--text)}
+canvas.out{width:100%;border-radius:14px;margin-top:10px}
+.wheelbox{position:relative;width:min(80vw,320px);margin:18px auto}
+.wheelbox .ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid #fff;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+#wheel{width:100%;display:block;transition:transform 4.5s cubic-bezier(.12,.7,.08,1)}
+.owner{color:#FFD76A;font-weight:700;font-size:.78em;text-shadow:0 0 10px #FFB300;margin-left:6px}
+.err{color:var(--danger);font-size:13px;min-height:16px}
+video{width:100%;border-radius:14px;background:#000}
+.pbig{width:96px;height:96px;font-size:38px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<div id="loading" class="center"><div class="logo">S</div></div>
+
+<!-- KIRISH -->
+<div id="login" class="center hide"><div class="box">
+  <div class="logo">S</div><h1>Super App</h1><p class="sub">Davom etish uchun kiring</p>
+  <button class="gbtn" id="gGoogle"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google bilan kirish</button>
+  <div class="or">yoki email / username bilan</div>
+  <input id="lgUser" placeholder="Email yoki username" autocomplete="username">
+  <input id="lgEmail" class="hide" placeholder="Email" type="email">
+  <input id="lgName" class="hide" placeholder="Username (a-z, 0-9, _)">
+  <input id="lgRef" class="hide" placeholder="Taklif kodi (ixtiyoriy)">
+  <input id="lgPass" placeholder="Parol (kamida 6 belgi)" type="password" autocomplete="current-password">
+  <div class="err" id="lgErr"></div>
+  <button class="btn" id="lgGo">Kirish</button>
+  <button class="link" id="lgToggle">Akkauntingiz yoʻqmi? Roʻyxatdan oʻtish</button>
+  <button class="link" id="lgForgot">Parolni unutdingizmi?</button>
+</div></div>
+
+<!-- USERNAME TANLASH (yangi Google foydalanuvchi) -->
+<div id="setup" class="center hide"><div class="box">
+  <div class="logo">S</div><h1>Username tanlang</h1><p class="sub" id="setupMail"></p>
+  <input id="suName" placeholder="Username (a-z, 0-9, _)">
+  <input id="suRef" placeholder="Taklif kodi (ixtiyoriy)">
+  <div class="err" id="suErr"></div>
+  <button class="btn" id="suGo">Davom etish</button>
+  <button class="link" id="suOut">Boshqa akkaunt bilan kirish</button>
+</div></div>
+
+<!-- ILOVA -->
+<div id="app" class="hide">
+  <header>
+    <button class="ib" id="btnMenu">☰</button>
+    <div class="tab" id="tabLabel">online // bosh</div>
+    <div class="av" id="hdAv">S</div>
+  </header>
+  <main id="main"></main>
+  <nav id="nav">
+    <button data-t="home"><span>🏠</span>Bosh</button>
+    <button data-t="feed"><span>📰</span>Lenta</button>
+    <button data-t="chats"><span>💬</span>Chat</button>
+    <button data-t="games"><span>🎮</span>Geymer</button>
+    <button data-t="profile"><span>👤</span>Profil</button>
+  </nav>
+</div>
+
+<div id="drawer" class="drawer hide"><div class="dim"></div><div class="pn">
+  <div style="margin-bottom:12px"><b id="dName" style="font-size:17px"></b><div id="dMail" style="color:var(--muted);font-size:13px"></div></div>
+  <div class="it" data-l="https://t.me/berdiyevpg_github_io">✈️ Telegram kanal</div>
+  <div class="it" data-l="https://www.instagram.com/berdiyev_pubg01?dlrf=bXYxN3c4dG80dW5l">📸 Instagram sahifa</div>
+  <div class="it" data-l="https://youtube.com/@berdiyev_pubg?si=4YcAi5tWCYOKSt9D">▶️ YouTube kanal</div>
+  <div class="it" data-l="https://t.me/Ilovachixakerbot?start=_tgr_7On755wzOWYy">🤖 Telegram bot</div>
+  <div class="it" data-l="https://berdiyevpg.github.io/">🌐 Veb-sayt</div>
+  <div class="it" id="dAbout">ℹ️ Biz haqimizda / Aloqa</div>
+  <div class="it" id="dTheme">🌓 Tungi / kunduzgi rejim</div>
+  <div style="flex:1"></div>
+  <button class="btn ghost" id="dLogout">Chiqish</button>
+  <button class="btn danger" id="dDelete">Akkauntni oʻchirish</button>
+</div></div>
+
+<div id="layer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider, deleteUser } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, query, where, orderBy, limit, startAt, endAt, onSnapshot, runTransaction, writeBatch, serverTimestamp, increment, arrayUnion, arrayRemove, getCountFromServer, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getStorage, ref as sref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+/* ====== SOZLAMALAR ======
+   Firebase Console → Project settings → Your apps → Web (</>) ilovasini qoʻshing va
+   shu yerdagi apiKey va appId ni oʻsha web qiymatlariga almashtiring. */
+const FIREBASE = {
+  apiKey: "AIzaSyAvXoptlAIMB7XXPLTMujQvPy6JOcZaaB4",
+  authDomain: "superapp-uz-e57b8.firebaseapp.com",
+  projectId: "superapp-uz-e57b8",
+  storageBucket: "superapp-uz-e57b8.firebasestorage.app",
+  appId: "1:137223339498:android:8e0390766e46e2cf60c693"
+};
+const OWNERS = ["berdiyevpubg", "berdiyev7"];
+const ABOUT = "Super App\n\nAloqa: @userberdiyev (Telegram)\nBot: @Ilovachixakerbot";
+const URL_BOT = "https://t.me/Ilovachixakerbot?start=_tgr_7On755wzOWYy";
+const URL_SITE = "https://berdiyevpg.github.io/";
+
+const app = initializeApp(FIREBASE);
+const auth = getAuth(app), db = getFirestore(app), storage = getStorage(app);
+
+/* ====== YORDAMCHILAR ====== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isOwner = u => !!u && OWNERS.includes(String(u).trim().toLowerCase().replace(/^@/, ""));
+const nameHtml = (shown, uname) => esc(shown) + (isOwner(uname) ? '<span class="owner">👑 Ilova egasi</span>' : "");
+const letter = s => esc((s || "?").trim().charAt(0).toUpperCase() || "?");
+const avHtml = (photo, name, cls = "") => `<div class="av ${cls}">${photo ? `<img src="data:image/jpeg;base64,${photo}">` : letter(name)}</div>`;
+const cidOf = (a, b) => a < b ? a + "_" + b : b + "_" + a;
+const dt = (ts) => ts?.toDate ? ts.toDate() : (ts instanceof Date ? ts : null);
+function ago(d) {
+  if (!d) return "hozir";
+  const s = Math.max(0, (Date.now() - d.getTime()) / 1000);
+  if (s < 60) return "hozir"; if (s < 3600) return Math.floor(s / 60) + " daqiqa oldin";
+  if (s < 86400) return Math.floor(s / 3600) + " soat oldin"; if (s < 604800) return Math.floor(s / 86400) + " kun oldin";
+  return d.toLocaleDateString("uz");
+}
+let toastT;
+function toast(m) {
+  $(".toast")?.remove();
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t);
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 3500);
+}
+const errMsg = e => (e && (e.message || e.code)) || String(e);
+function modal(html, mid = true) {
+  const b = document.createElement("div"); b.className = "back" + (mid ? " mid" : "");
+  b.innerHTML = `<div class="sheet">${html}</div>`;
+  b.addEventListener("click", e => { if (e.target === b) b.remove(); });
+  document.body.appendChild(b); b.close = () => b.remove(); return b;
+}
+function ask(title, msg, okText = "OK", danger = false) {
+  return new Promise(res => {
+    const m = modal(`<h3>${esc(title)}</h3><p style="white-space:pre-wrap">${esc(msg)}</p><button class="btn ${danger ? "danger" : ""}" id="ok">${esc(okText)}</button><button class="btn ghost" id="no">Bekor qilish</button>`);
+    $("#ok", m).onclick = () => { m.close(); res(true); }; $("#no", m).onclick = () => { m.close(); res(false); };
+    m.addEventListener("click", e => { if (e.target === m) res(false); });
+  });
+}
+function onHold(box, sel, fn) {
+  let t; let held = 0;
+  box.addEventListener("pointerdown", e => { const el = e.target.closest(sel); if (!el) return; clearTimeout(t); t = setTimeout(() => { held = Date.now(); fn(el); }, 500); });
+  ["pointerup", "pointerleave", "pointercancel", "pointermove"].forEach(ev => box.addEventListener(ev, () => clearTimeout(t)));
+  box.addEventListener("contextmenu", e => { const el = e.target.closest(sel); if (el) { e.preventDefault(); held = Date.now(); fn(el); } });
+  return () => Date.now() - held < 600;
+}
+function loadImg(file) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file); const i = new Image(); i.onload = () => { URL.revokeObjectURL(u); res(i); }; i.onerror = () => rej(new Error("Rasmni oʻqib boʻlmadi")); i.src = u; });
+}
+async function encodeProfile(file) {
+  const i = await loadImg(file), S = 256, side = Math.min(i.width, i.height);
+  const c = document.createElement("canvas"); c.width = c.height = S;
+  c.getContext("2d").drawImage(i, (i.width - side) / 2, (i.height - side) / 2, side, side, 0, 0, S, S);
+  return c.toDataURL("image/jpeg", .8).split(",")[1];
+}
+async function encodeChat(file) {
+  const i = await loadImg(file), M = 960, k = Math.min(1, M / Math.max(i.width, i.height));
+  const c = document.createElement("canvas"); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
+  c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+  let q = .85, out;
+  do { out = c.toDataURL("image/jpeg", q).split(",")[1]; q -= .1; } while (out.length > 560000 && q > .25);
+  return out;
+}
+async function resizeForPost(file) {
+  const i = await loadImg(file), M = 1600, k = Math.min(1, M / Math.max(i.width, i.height));
+  const c = document.createElement("canvas"); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
+  c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", .85));
+}
+function saveCanvas(canvas, name) {
+  canvas.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }, "image/png");
+}
+function shareCanvas(canvas, name) {
+  canvas.toBlob(async b => {
+    const f = new File([b], name + ".png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { } } else saveCanvas(canvas, name);
+  }, "image/png");
+}
+
+/* ====== HOLAT ====== */
+let me = null, profile = null, uname = "", registering = false;
+let subs = [], pageSubs = [], tab = "home", userUnsub = null;
+const clearSubs = () => { subs.forEach(f => f()); subs = []; };
+const show = id => { ["loading", "login", "setup", "app"].forEach(x => $("#" + x).classList.toggle("hide", x !== id)); };
+
+/* ====== TEMA ====== */
+const setTheme = t => { document.documentElement.dataset.theme = t; localStorage.setItem("theme", t); $('meta[name=theme-color]').content = t === "light" ? "#F1F5FF" : "#0A1028"; };
+setTheme(localStorage.getItem("theme") || "dark");
+
+/* ====== AUTH ====== */
+let registerMode = false;
+$("#gGoogle").onclick = async () => {
+  const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+  try { await signInWithPopup(auth, p); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") { try { await signInWithRedirect(auth, p); } catch (x) { $("#lgErr").textContent = errMsg(x); } }
+    else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") $("#lgErr").textContent = errMsg(e);
+  }
+};
+getRedirectResult(auth).catch(e => { $("#lgErr").textContent = errMsg(e); });
+$("#lgToggle").onclick = () => {
+  registerMode = !registerMode;
+  $("#lgUser").classList.toggle("hide", registerMode); $("#lgEmail").classList.toggle("hide", !registerMode);
+  $("#lgName").classList.toggle("hide", !registerMode); $("#lgRef").classList.toggle("hide", !registerMode);
+  $("#lgForgot").classList.toggle("hide", registerMode);
+  $("#lgGo").textContent = registerMode ? "Roʻyxatdan oʻtish" : "Kirish";
+  $("#lgToggle").textContent = registerMode ? "Akkauntingiz bormi? Kirish" : "Akkauntingiz yoʻqmi? Roʻyxatdan oʻtish";
+  $("#lgErr").textContent = "";
+};
+async function resolveEmail(input) {
+  let v = (input || "").trim(); if (!v) throw new Error("Email yoki username kiriting");
+  if (v.startsWith("@") && v.indexOf("@", 1) < 0) v = v.slice(1);
+  if (v.includes("@")) return v;
+  const d = await getDoc(doc(db, "usernames", v.toLowerCase()));
+  if (!d.exists()) throw new Error("Bunday username topilmadi");
+  if (!d.data().email) throw new Error("Bu username emaili hali ulanmagan. Bir marta email yoki Google bilan kiring.");
+  return d.data().email;
+}
+const validName = u => /^[a-z0-9_]{3,20}$/.test(u);
+async function createProfile(user, username, refCode) {
+  const nameRef = doc(db, "usernames", username), userRef = doc(db, "users", user.uid);
+  await runTransaction(db, async tr => {
+    if ((await tr.get(nameRef)).exists()) throw new Error("Username band");
+    const n = { uid: user.uid }; if (user.email) n.email = user.email;
+    tr.set(nameRef, n);
+    tr.set(userRef, { username, usernameLower: username, bcoin: 0, createdAt: serverTimestamp() });
+  });
+  if (refCode && refCode !== username) {
+    try {
+      const d = await getDoc(doc(db, "usernames", refCode)); const inv = d.exists() && d.data().uid;
+      if (inv && inv !== user.uid) {
+        await setDoc(doc(db, "referrals", user.uid), { inviterUid: inv, inviterName: refCode, claimed: false, createdAt: serverTimestamp() });
+        await updateDoc(userRef, { bcoin: increment(25), refBonus: true });
+      }
+    } catch (e) { }
+  }
+}
+$("#lgGo").onclick = async () => {
+  const err = $("#lgErr"); err.textContent = ""; const pass = $("#lgPass").value;
+  const btn = $("#lgGo"); btn.disabled = true;
+  try {
+    if (pass.length < 6) throw new Error("Parol kamida 6 belgi boʻlsin");
+    if (registerMode) {
+      const email = $("#lgEmail").value.trim(), u = $("#lgName").value.trim().toLowerCase(), ref = $("#lgRef").value.trim().toLowerCase();
+      if (!email.includes("@")) throw new Error("Toʻgʻri email kiriting");
+      if (!validName(u)) throw new Error("Username 3-20 belgi: a-z, 0-9, _");
+      registering = true;
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      try { await createProfile(cred.user, u, ref); }
+      catch (e) { await cred.user.delete().catch(() => { }); throw e; }
+      registering = false; await boot(cred.user);
+    } else {
+      const email = await resolveEmail($("#lgUser").value);
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch (e) { registering = false; err.textContent = errMsg(e); }
+  btn.disabled = false;
+};
+$("#lgForgot").onclick = async () => {
+  try {
+    const email = await resolveEmail($("#lgUser").value);
+    await sendPasswordResetEmail(auth, email); toast("Parolni tiklash havolasi emailingizga yuborildi");
+  } catch (e) { $("#lgErr").textContent = errMsg(e); }
+};
+$("#suOut").onclick = () => signOut(auth);
+$("#suGo").onclick = async () => {
+  const u = $("#suName").value.trim().toLowerCase(), ref = $("#suRef").value.trim().toLowerCase(), err = $("#suErr");
+  err.textContent = ""; if (!validName(u)) { err.textContent = "Username 3-20 belgi: a-z, 0-9, _"; return; }
+  $("#suGo").disabled = true;
+  try { await createProfile(auth.currentUser, u, ref); await boot(auth.currentUser); }
+  catch (e) { err.textContent = errMsg(e); }
+  $("#suGo").disabled = false;
+};
+
+onAuthStateChanged(auth, async user => {
+  me = user;
+  if (registering) return;
+  if (!user) { cleanupApp(); show("login"); return; }
+  try { await boot(user); } catch (e) { show("login"); $("#lgErr").textContent = errMsg(e); }
+});
+
+async function boot(user) {
+  const snap = await getDoc(doc(db, "users", user.uid));
+  if (!snap.exists()) { $("#setupMail").textContent = user.email || ""; show("setup"); return; }
+  profile = snap.data(); uname = profile.username;
+  if (user.email) updateDoc(doc(db, "usernames", uname.toLowerCase()), { email: user.email }).catch(() => { });
+  $("#dName").innerHTML = nameHtml("@" + uname, uname); $("#dMail").textContent = user.email || "";
+  userUnsub?.();
+  userUnsub = onSnapshot(doc(db, "users", user.uid), d => {
+    if (!d.exists()) return; profile = d.data(); uname = profile.username;
+    $("#hdAv").innerHTML = profile.photo ? `<img src="data:image/jpeg;base64,${profile.photo}">` : "S";
+  });
+  show("app"); go(tab || "home");
+}
+function cleanupApp() { userUnsub?.(); userUnsub = null; clearSubs(); closePage(); profile = null; uname = ""; }
+
+/* ====== NAVIGATSIYA ====== */
+const main = $("#main");
+$$("#nav button").forEach(b => b.onclick = () => go(b.dataset.t));
+$("#hdAv").onclick = () => go("profile");
+function go(t) {
+  tab = t; clearSubs(); main.scrollTop = 0;
+  $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  const labels = { home: "bosh sahifa", feed: "lenta", chats: "chat", games: "geymerlar", profile: "profil" };
+  $("#tabLabel").textContent = "online // " + labels[t];
+  ({ home: vHome, feed: vFeed, chats: vChats, games: vGames, profile: vProfile })[t]();
+}
+let pageEl = null;
+function openPage(title, html, onClose) {
+  closePage();
+  pageEl = document.createElement("div"); pageEl.className = "page";
+  pageEl.innerHTML = `<div class="hd"><button class="ib" data-back>←</button><b>${title}</b><span data-hd></span></div>${html}`;
+  pageEl._onClose = onClose; $("#layer").appendChild(pageEl);
+  $("[data-back]", pageEl).onclick = closePage; return pageEl;
+}
+function closePage() {
+  if (!pageEl) return; pageSubs.forEach(f => f()); pageSubs = [];
+  pageEl._onClose?.(); pageEl.remove(); pageEl = null;
+}
+/* Drawer */
+const drawer = $("#drawer");
+$("#btnMenu").onclick = () => drawer.classList.remove("hide");
+$(".dim", drawer).onclick = () => drawer.classList.add("hide");
+$$("[data-l]", drawer).forEach(e => e.onclick = () => { window.open(e.dataset.l, "_blank", "noopener"); drawer.classList.add("hide"); });
+$("#dAbout").onclick = () => { drawer.classList.add("hide"); const m = modal(`<h3>Biz haqimizda</h3><p style="white-space:pre-wrap">${esc(ABOUT)}</p><button class="btn">OK</button>`); $(".btn", m).onclick = m.close; };
+$("#dTheme").onclick = () => { setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"); drawer.classList.add("hide"); };
+$("#dLogout").onclick = () => { drawer.classList.add("hide"); signOut(auth); };
+$("#dDelete").onclick = () => { drawer.classList.add("hide"); deleteAccount(); };
+
+async function deleteAccount() {
+  if (!await ask("Akkauntni oʻchirish", "Akkauntingiz va postlaringiz butunlay oʻchiriladi. Davom etasizmi?", "Ha, oʻchirish", true)) return;
+  const u = auth.currentUser; if (!u) return;
+  try {
+    if (u.providerData.some(p => p.providerId === "password")) {
+      const pw = prompt("Tasdiqlash uchun parolingizni kiriting:"); if (!pw) return;
+      await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, pw));
+    } else await reauthenticateWithPopup(u, new GoogleAuthProvider());
+    const posts = await getDocs(query(collection(db, "posts"), where("authorId", "==", u.uid)));
+    const b = writeBatch(db); posts.forEach(p => b.delete(p.ref));
+    b.delete(doc(db, "users", u.uid)); if (uname) b.delete(doc(db, "usernames", uname.toLowerCase()));
+    await b.commit(); await deleteUser(u); toast("Akkaunt oʻchirildi");
+  } catch (e) { toast("Oʻchirib boʻlmadi: " + errMsg(e)); }
+}
+
+/* ====== BOSH SAHIFA ====== */
+function vHome() {
+  main.innerHTML = `<div class="hero"><small>// salom,</small><h2>${nameHtml("@" + uname, uname)}</h2><div style="color:var(--muted)">Bugun nima qilamiz?</div></div>
+  <div class="stats"><div class="stat"><b id="mB">0</b><span>B-COIN</span></div><div class="stat"><b id="mP">0</b><span>POSTLAR</span></div><div class="stat"><b id="mC">0</b><span>SUHBATLAR</span></div></div>
+  <div class="lbl">// modullar</div>
+  <div class="grid">
+   <div class="feat" data-a="spin"><i>⭐</i>Kunlik bonus<br><small>// spin_wheel</small></div>
+   <div class="feat" data-a="greet"><i>🖼️</i>Tabrik va sher<br><small>// generator</small></div>
+   <div class="feat" data-a="qr"><i>▦</i>QR-kod<br><small>// scan + make</small></div>
+   <div class="feat" data-a="games"><i>🎮</i>UC va xonalar<br><small>// pubg</small></div>
+   <div class="feat" data-a="bot"><i>🤖</i>Telegram bot<br><small>// bot</small></div>
+   <div class="feat" data-a="web"><i>🌐</i>Veb-sayt<br><small>// web</small></div>
+  </div>`;
+  subs.push(onSnapshot(doc(db, "users", me.uid), d => { if (d.exists()) { const e = $("#mB"); if (e) e.textContent = d.data().bcoin || 0; } }));
+  getCountFromServer(query(collection(db, "posts"), where("authorId", "==", me.uid))).then(r => { const e = $("#mP"); if (e) e.textContent = r.data().count; }).catch(() => { });
+  getCountFromServer(query(collection(db, "chats"), where("participants", "array-contains", me.uid))).then(r => { const e = $("#mC"); if (e) e.textContent = r.data().count; }).catch(() => { });
+  $$(".feat", main).forEach(f => f.onclick = () => {
+    const a = f.dataset.a;
+    if (a === "spin") pSpin(); else if (a === "greet") pGreeting(); else if (a === "qr") pQr();
+    else if (a === "games") go("games"); else if (a === "bot") window.open(URL_BOT, "_blank", "noopener"); else window.open(URL_SITE, "_blank", "noopener");
+  });
+}
+
+/* ====== LENTA ====== */
+function vFeed() {
+  main.innerHTML = `<div id="posts"></div><div class="empty hide" id="pEmpty">Hali post yoʻq. Birinchi boʻlib yozing!</div><button class="fab" id="fab">＋</button>`;
+  $("#fab").onclick = pNewPost;
+  const box = $("#posts");
+  subs.push(onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(50)), snap => {
+    $("#pEmpty").classList.toggle("hide", !snap.empty);
+    box.innerHTML = snap.docs.map(d => {
+      const p = d.data({ serverTimestamps: "estimate" }), likes = p.likes || [], liked = likes.includes(me.uid);
+      return `<div class="card post" data-id="${d.id}">
+        <div class="top">${avHtml(null, p.authorName)}<div><b>${nameHtml(p.authorName, p.authorName)}</b><div class="time">${ago(dt(p.createdAt))}</div></div></div>
+        ${p.text ? `<div style="margin-top:8px;white-space:pre-wrap">${esc(p.text)}</div>` : ""}
+        ${p.tags?.length ? `<div class="tags">${p.tags.map(t => "#" + esc(t)).join(" ")}</div>` : ""}
+        ${p.imageUrl ? `<img class="pi" loading="lazy" src="${esc(p.imageUrl)}">` : ""}
+        <div class="acts"><button data-like class="${liked ? "liked" : ""}">${liked ? "❤️" : "🤍"}</button><button data-likers>${likes.length}</button><button data-cm>💬 ${p.commentCount || 0}</button>${p.authorId === me.uid ? '<button data-del style="margin-left:auto">🗑</button>' : ""}</div></div>`;
+    }).join("");
+  }, e => toast("Lenta xatosi: " + e.message)));
+  box.onclick = async e => {
+    const card = e.target.closest(".post"); if (!card) return; const id = card.dataset.id;
+    if (e.target.closest("[data-like]")) toggleLike(id, e.target.closest("[data-like]"));
+    else if (e.target.closest("[data-likers]")) sLikes(id);
+    else if (e.target.closest("[data-cm]")) sComments(id);
+    else if (e.target.closest("[data-del]")) { if (await ask("Postni oʻchirish", "Post oʻchirilsinmi?", "Oʻchirish", true)) { const {deleteDoc} = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"); deleteDoc(doc(db, "posts", id)).catch(x => toast(errMsg(x))); } }
+    else if (e.target.classList.contains("pi")) viewImage(e.target.src);
+  };
+}
+async function toggleLike(id, btn) {
+  btn.disabled = true;
+  const postRef = doc(db, "posts", id), likeRef = doc(db, "posts", id, "likes", me.uid);
+  try {
+    const liked = btn.classList.contains("liked"), b = writeBatch(db);
+    if (liked) { b.update(postRef, { likes: arrayRemove(me.uid) }); b.delete(likeRef); }
+    else {
+      b.update(postRef, { likes: arrayUnion(me.uid) });
+      b.set(likeRef, { uid: me.uid, username: uname, name: profile?.displayName || uname, createdAt: serverTimestamp() });
+    }
+    await b.commit();
+  } catch (e) { toast("Layk saqlanmadi: " + errMsg(e)); }
+  btn.disabled = false;
+}
+function viewImage(src) {
+  const b = document.createElement("div"); b.className = "back mid"; b.style.background = "rgba(0,0,0,.92)";
+  b.innerHTML = `<img src="${src}" style="max-width:100%;max-height:100%;border-radius:8px">`; b.onclick = () => b.remove(); document.body.appendChild(b);
+}
+function sComments(id) {
+  const m = modal(`<h3>Izohlar</h3><div class="list" id="cl"></div><div style="display:flex;gap:8px;margin-top:8px"><input id="ci" placeholder="Izoh yozing..." style="margin:0"><button class="btn sm" id="cs">➤</button></div>`, false);
+  const unsub = onSnapshot(query(collection(db, "posts", id, "comments"), orderBy("createdAt", "asc")), s => {
+    const l = $("#cl", m); l.innerHTML = s.empty ? '<div class="empty">Izohlar yoʻq</div>' : s.docs.map(d => { const c = d.data(); return `<div class="cm"><b>${nameHtml(c.authorName, c.authorName)}</b> <span style="color:var(--muted);font-size:12px">${ago(dt(c.createdAt))}</span><div style="white-space:pre-wrap">${esc(c.text)}</div></div>`; }).join("");
+    l.scrollTop = l.scrollHeight;
+  });
+  const close = m.close; m.close = () => { unsub(); close(); };
+  new MutationObserver(() => { if (!document.body.contains(m)) unsub(); }).observe(document.body, { childList: true });
+  const send = async () => {
+    const t = $("#ci", m).value.trim(); if (!t) return; $("#ci", m).value = "";
+    try {
+      await addDoc(collection(db, "posts", id, "comments"), { authorId: me.uid, authorName: uname, text: t, createdAt: serverTimestamp() });
+      await updateDoc(doc(db, "posts", id), { commentCount: increment(1) });
+    } catch (e) { toast("Yuborilmadi: " + errMsg(e)); }
+  };
+  $("#cs", m).onclick = send; $("#ci", m).onkeydown = e => { if (e.key === "Enter") send(); };
+}
+async function sLikes(id) {
+  const m = modal(`<h3 id="lt">Layk bosganlar</h3><div class="list" id="ll"><div class="empty">Yuklanmoqda...</div></div>`, false);
+  try {
+    const p = await getDoc(doc(db, "posts", id)); const uids = [...(p.data()?.likes || [])].reverse();
+    $("#lt", m).textContent = `Layk bosganlar (${uids.length})`;
+    if (!uids.length) { $("#ll", m).innerHTML = '<div class="empty">Hali layk yoʻq</div>'; return; }
+    const us = await Promise.all(uids.map(u => getDoc(doc(db, "users", u)).catch(() => null)));
+    $("#ll", m).innerHTML = us.map(d => { const x = d && d.exists() ? d.data() : null; const n = x?.username || "noma'lum"; return `<div class="row" style="cursor:default">${avHtml(x?.photo, n)}<div class="m"><b>${nameHtml(x?.displayName || n, n)}</b><div class="l">@${esc(n)}</div></div></div>`; }).join("");
+  } catch (e) { $("#ll", m).innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; }
+}
+function pNewPost() {
+  const p = openPage("Yangi post", `<div class="bd"><textarea id="npT" placeholder="Nima yangiliklar?"></textarea><input id="npTags" placeholder="Teglar (vergul yoki boʻsh joy bilan)"><input type="file" id="npF" accept="image/*" class="hide"><button class="btn ghost" id="npPick">📷 Rasm qoʻshish</button><img id="npPrev" class="hide" style="width:100%;border-radius:12px;margin-top:6px"><button class="btn" id="npGo">Joylash</button></div>`);
+  let file = null;
+  $("#npPick", p).onclick = () => $("#npF", p).click();
+  $("#npF", p).onchange = e => { file = e.target.files[0]; if (file) { const i = $("#npPrev", p); i.src = URL.createObjectURL(file); i.classList.remove("hide"); } };
+  $("#npGo", p).onclick = async () => {
+    const text = $("#npT", p).value.trim();
+    if (!text && !file) { toast("Matn yoki rasm qoʻshing"); return; }
+    const btn = $("#npGo", p); btn.disabled = true; btn.textContent = "Yuklanmoqda...";
+    try {
+      let imageUrl = null;
+      if (file) {
+        const blob = await resizeForPost(file), r = sref(storage, `posts/${me.uid}/${Date.now()}.jpg`);
+        await uploadBytes(r, blob, { contentType: "image/jpeg" }); imageUrl = await getDownloadURL(r);
+      }
+      const tags = []; for (let t of $("#npTags", p).value.split(/[,\s]+/)) { t = t.replace(/#/g, "").trim().toLowerCase(); if (t && !tags.includes(t)) tags.push(t); }
+      await addDoc(collection(db, "posts"), { authorId: me.uid, authorName: uname, text, tags, imageUrl, likes: [], commentCount: 0, createdAt: serverTimestamp() });
+      closePage();
+    } catch (e) { toast("Post saqlanmadi: " + errMsg(e)); btn.disabled = false; btn.textContent = "Joylash"; }
+  };
+}
+
+/* ====== CHAT ====== */
+function vChats() {
+  main.innerHTML = `<input id="cSearch" placeholder="🔍 Username qidirish..."><div class="selbar hide" id="cSel"><span id="cSelN"></span><button class="btn ghost sm" id="cSelX">Bekor</button><button class="btn danger sm" id="cSelD">Oʻchirish</button></div><div id="cList"></div><div class="empty" id="cEmpty"></div>`;
+  let chats = [], sel = new Set(), searching = false;
+  const list = $("#cList");
+  const renderSel = () => { $("#cSel").classList.toggle("hide", !sel.size); $("#cSelN").textContent = sel.size + " ta tanlandi"; $$(".row", list).forEach(r => r.classList.toggle("sel", sel.has(r.dataset.uid))); };
+  const draw = (items, canSel) => {
+    list.innerHTML = items.map(c => `<div class="row" data-uid="${c.uid}" data-name="${esc(c.name)}" data-sel="${canSel ? 1 : 0}">${avHtml(null, c.name)}<div class="m"><b>${nameHtml("@" + c.name, c.name)}</b><div class="l">${esc(c.last || "")}</div></div><span class="time" style="color:var(--muted);font-size:12px">${c.updated ? ago(c.updated) : ""}</span></div>`).join("");
+    renderSel();
+  };
+  const showChats = () => { searching = false; draw(chats, true); $("#cEmpty").textContent = chats.length ? "" : "Suhbatlar yoʻq. Yuqoridan username qidiring."; };
+  subs.push(onSnapshot(query(collection(db, "chats"), where("participants", "array-contains", me.uid)), snap => {
+    chats = [];
+    snap.docs.forEach(d => {
+      const x = d.data({ serverTimestamps: "estimate" }), other = (x.participants || []).find(p => p !== me.uid); if (!other) return;
+      const cl = dt(x.clearedAt?.[me.uid]), up = dt(x.updatedAt); if (cl && up && up <= cl) return;
+      chats.push({ uid: other, name: x.names?.[other] || "?", last: x.lastMessage, updated: up });
+    });
+    chats.sort((a, b) => (b.updated?.getTime() ?? Infinity) - (a.updated?.getTime() ?? Infinity));
+    if (!searching) showChats();
+  }));
+  let st;
+  $("#cSearch").oninput = e => {
+    clearTimeout(st); const q = e.target.value.trim().toLowerCase();
+    if (!q) { showChats(); return; } if (q.length < 2) return;
+    st = setTimeout(async () => {
+      searching = true; sel.clear();
+      try {
+        const s = await getDocs(query(collection(db, "users"), orderBy("usernameLower"), startAt(q), endAt(q + "\uf8ff"), limit(20)));
+        if ($("#cSearch")?.value.trim().toLowerCase() !== q) return;
+        const res = s.docs.filter(d => d.id !== me.uid).map(d => ({ uid: d.id, name: d.data().username, last: "" }));
+        draw(res, false); $("#cEmpty").textContent = res.length ? "" : "Hech kim topilmadi";
+      } catch (x) { toast(errMsg(x)); }
+    }, 300);
+  };
+  const wasHeld = onHold(list, ".row[data-sel='1']", el => { sel.add(el.dataset.uid); renderSel(); });
+  list.onclick = e => {
+    if (wasHeld()) return; const r = e.target.closest(".row"); if (!r) return;
+    if (sel.size && r.dataset.sel === "1") { sel.has(r.dataset.uid) ? sel.delete(r.dataset.uid) : sel.add(r.dataset.uid); renderSel(); return; }
+    pChat(r.dataset.uid, r.dataset.name);
+  };
+  $("#cSelX").onclick = () => { sel.clear(); renderSel(); };
+  $("#cSelD").onclick = async () => {
+    if (!await ask("Suhbatlarni oʻchirish", `${sel.size} ta suhbat oʻchirilsinmi?\nUlar faqat sizda oʻchadi, suhbatdoshingizda qoladi.`, "Oʻchirish", true)) return;
+    try { const b = writeBatch(db); sel.forEach(o => b.update(doc(db, "chats", cidOf(me.uid, o)), { ["clearedAt." + me.uid]: serverTimestamp() })); await b.commit(); } catch (e) { toast("Oʻchirilmadi: " + errMsg(e)); }
+    sel.clear(); renderSel();
+  };
+}
+async function pChat(other, otherName) {
+  const cid = cidOf(me.uid, other), msgsCol = collection(db, "chats", cid, "messages");
+  const p = openPage(nameHtml("@" + otherName, otherName), `<div class="selbar hide" id="mSel"><span id="mSelN"></span><button class="btn ghost sm" id="mSelX">Bekor</button><button class="btn danger sm" id="mSelD">Oʻchirish</button></div><div class="bd"><div class="msgs" id="msgs"></div></div><div class="compose"><input type="file" id="mF" accept="image/*" class="hide"><button class="ib" id="mImg">📷</button><input id="mT" placeholder="Xabar..."><button class="btn sm" id="mSend">➤</button></div>`);
+  let clearedAt = null, all = [], sel = new Set();
+  try { const c = await getDoc(doc(db, "chats", cid)); clearedAt = dt(c.data()?.clearedAt?.[me.uid]); } catch (e) { }
+  if (pageEl !== p) return;
+  const box = $("#msgs", p), bd = $(".bd", p);
+  const render = () => {
+    const shown = all.filter(m => !(clearedAt && m.createdAt && m.createdAt <= clearedAt) && !(m.deletedFor || []).includes(me.uid));
+    box.innerHTML = shown.map(m => `<div class="bub ${m.senderId === me.uid ? "me" : ""} ${sel.has(m.id) ? "sel" : ""}" data-id="${m.id}">${m.image ? `<img src="data:image/jpeg;base64,${m.image}">` : ""}${m.text ? esc(m.text) : ""}<small>${m.createdAt ? m.createdAt.toLocaleTimeString("uz", { hour: "2-digit", minute: "2-digit" }) : "…"}</small></div>`).join("");
+    $("#mSel", p).classList.toggle("hide", !sel.size); $("#mSelN", p).textContent = sel.size + " ta xabar tanlandi";
+  };
+  pageSubs.push(onSnapshot(query(msgsCol, orderBy("createdAt", "asc")), s => {
+    all = s.docs.map(d => { const x = d.data({ serverTimestamps: "estimate" }); return { id: d.id, ...x, createdAt: dt(x.createdAt) }; });
+    render(); bd.scrollTop = bd.scrollHeight;
+  }, e => toast(errMsg(e))));
+  const wasHeld = onHold(box, ".bub", el => { sel.add(el.dataset.id); render(); });
+  box.onclick = e => {
+    if (wasHeld()) return; const b = e.target.closest(".bub"); if (!b) return;
+    if (sel.size) { sel.has(b.dataset.id) ? sel.delete(b.dataset.id) : sel.add(b.dataset.id); render(); }
+    else if (e.target.tagName === "IMG") viewImage(e.target.src);
+  };
+  $("#mSelX", p).onclick = () => { sel.clear(); render(); };
+  $("#mSelD", p).onclick = async () => {
+    if (!await ask("Xabarlarni oʻchirish", `${sel.size} ta xabar oʻchirilsinmi?\nUlar faqat sizda oʻchadi, suhbatdoshingizda qoladi.`, "Oʻchirish", true)) return;
+    try { const b = writeBatch(db); sel.forEach(id => b.update(doc(msgsCol, id), { deletedFor: arrayUnion(me.uid) })); await b.commit(); } catch (e) { toast("Oʻchirilmadi: " + errMsg(e)); }
+    sel.clear(); render();
+  };
+  const send = async (text, img) => {
+    try {
+      await setDoc(doc(db, "chats", cid), { participants: [me.uid, other], names: { [me.uid]: uname, [other]: otherName }, lastMessage: img ? "📷 Rasm" : text, lastSender: me.uid, updatedAt: serverTimestamp() }, { merge: true });
+      await addDoc(msgsCol, img ? { senderId: me.uid, createdAt: serverTimestamp(), image: img, text: "" } : { senderId: me.uid, createdAt: serverTimestamp(), text });
+    } catch (e) { toast("Yuborilmadi: " + errMsg(e)); }
+  };
+  const doSend = () => { const t = $("#mT", p).value.trim(); if (!t) return; $("#mT", p).value = ""; send(t, null); };
+  $("#mSend", p).onclick = doSend; $("#mT", p).onkeydown = e => { if (e.key === "Enter") doSend(); };
+  $("#mImg", p).onclick = () => $("#mF", p).click();
+  $("#mF", p).onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    toast("Rasm yuborilmoqda...");
+    try { send(null, await encodeChat(f)); } catch (x) { toast("Rasm xatosi: " + errMsg(x)); }
+  };
+}
+
+/* ====== GEYMER ====== */
+function vGames() {
+  main.innerHTML = `
+  <div class="lbl">// uc_kalkulyator</div><div class="card">
+    <input id="gUc" type="number" inputmode="numeric" placeholder="Kerakli UC miqdori"><input id="gPrice" type="number" inputmode="decimal" placeholder="60 UC narxi (soʻm)">
+    <button class="btn" id="gCalc">Hisoblash</button><div id="gOut" style="white-space:pre-wrap;margin-top:6px"></div></div>
+  <div class="lbl">// bcoin → uc</div><div class="card">
+    <div class="bal" id="gBal">0 B-Coin</div><div style="color:var(--muted);text-align:center;font-size:13px">Har 200 B-Coin = 30 UC</div>
+    <input id="gCoin" type="number" inputmode="numeric" placeholder="B-Coin miqdori"><button class="btn" id="gEx">Ayirboshlash</button></div>
+  <div class="lbl">// xonalar</div><button class="btn ghost hide" id="gNew">＋ Yangi xona</button><div id="rooms"></div><div class="empty hide" id="rEmpty">Hozircha xonalar yoʻq</div>`;
+  $("#gPrice").value = localStorage.getItem("price60") || "";
+  $("#gCalc").onclick = () => {
+    const uc = parseInt($("#gUc").value), price = parseFloat($("#gPrice").value), out = $("#gOut");
+    if (!(uc > 0) || isNaN(price)) { out.textContent = "UC miqdori va 60 UC narxini toʻgʻri kiriting"; return; }
+    localStorage.setItem("price60", $("#gPrice").value);
+    let rem = Math.ceil(uc / 60) * 60; const total = rem; let s = "";
+    for (const pk of [8100, 3850, 1800, 660, 325, 60]) { const n = Math.floor(rem / pk); if (n > 0) { s += `${n} x ${pk} UC\n`; rem -= n * pk; } }
+    out.textContent = `Paketlar:\n${s}Jami: ${total} UC\nTaxminiy narx: ${Math.round(total / 60 * price).toLocaleString("en-US")} soʻm\n(rasmiy paket narxlari farq qilishi mumkin)`;
+  };
+  subs.push(onSnapshot(doc(db, "users", me.uid), d => { const e = $("#gBal"); if (e && d.exists()) e.textContent = (d.data().bcoin || 0) + " B-Coin"; if (d.exists() && d.data().admin === true) $("#gNew")?.classList.remove("hide"); }));
+  $("#gEx").onclick = async () => {
+    const coin = parseInt($("#gCoin").value);
+    if (!(coin >= 200)) { toast("Kamida 200 B-Coin kerak"); return; }
+    const blocks = Math.floor(coin / 200), use = blocks * 200, uc = blocks * 30;
+    if (!await ask("Ayirboshlashni tasdiqlang", `${use} B-Coin evaziga ${uc} UC soʻrovi yuboriladi.${coin > use ? `\n${coin - use} B-Coin balansingizda qoladi.` : ""}\nUC hisobingizga qoʻlda (ilova egasi tomonidan) tez orada kiritiladi.`, "Tasdiqlash")) return;
+    const uRef = doc(db, "users", me.uid), eRef = doc(collection(db, "coinExchanges"));
+    try {
+      await runTransaction(db, async tr => {
+        const s = await tr.get(uRef); if ((s.data().bcoin || 0) < use) throw new Error("Balans yetarli emas");
+        tr.update(uRef, { bcoin: increment(-use) });
+        tr.set(eRef, { uid: me.uid, username: uname, coinSpent: use, uc, status: "pending", createdAt: serverTimestamp() });
+      });
+      $("#gCoin").value = ""; toast("Soʻrov yuborildi: " + uc + " UC");
+    } catch (e) { toast("Xatolik: " + errMsg(e)); }
+  };
+  $("#gNew").onclick = () => {
+    const m = modal(`<h3>Yangi xona</h3><input id="rT" placeholder="Nomi (Custom #1)"><input id="rTm" placeholder="Vaqti (21:00)"><input id="rN" type="number" placeholder="Slotlar soni (50)"><button class="btn" id="rOk">Yaratish</button>`);
+    $("#rOk", m).onclick = async () => {
+      const t = $("#rT", m).value.trim(), n = parseInt($("#rN", m).value);
+      if (!t || !(n > 0)) return;
+      try { await addDoc(collection(db, "rooms"), { title: t, time: $("#rTm", m).value.trim(), maxSlots: n, players: [], createdAt: serverTimestamp() }); m.close(); } catch (e) { toast("Xona yaratilmadi: " + errMsg(e)); }
+    };
+  };
+  const box = $("#rooms");
+  subs.push(onSnapshot(query(collection(db, "rooms"), orderBy("createdAt", "desc")), s => {
+    $("#rEmpty").classList.toggle("hide", !s.empty);
+    box.innerHTML = s.docs.map(d => { const r = d.data(), pl = r.players || [], b = pl.includes(uname);
+      return `<div class="card" data-id="${d.id}"><b>${esc(r.title)}</b> <span style="color:var(--muted)">🕒 ${esc(r.time || "")}</span><div style="color:var(--muted);font-size:13px;margin:4px 0">${pl.length}/${r.maxSlots} oʻrin${pl.length ? " · " + esc(pl.slice(0, 8).join(", ")) + (pl.length > 8 ? "…" : "") : ""}</div><button class="btn ${b ? "ghost" : ""}" data-b="${b ? 1 : 0}">${b ? "Bekor qilish" : "Joy band qilish"}</button></div>`; }).join("");
+  }));
+  box.onclick = async e => {
+    const btn = e.target.closest("[data-b]"); if (!btn) return; const id = btn.closest(".card").dataset.id, rRef = doc(db, "rooms", id);
+    try {
+      if (btn.dataset.b === "1") await updateDoc(rRef, { players: arrayRemove(uname) });
+      else await runTransaction(db, async tr => { const s = await tr.get(rRef), pl = s.data().players || []; if (pl.length >= s.data().maxSlots) throw new Error("Slotlar toʻlgan"); tr.update(rRef, { players: arrayUnion(uname) }); });
+    } catch (x) { toast("Band qilib boʻlmadi: " + errMsg(x)); }
+  };
+}
+
+/* ====== PROFIL ====== */
+function vProfile() {
+  main.innerHTML = `<div class="card" style="text-align:center"><div id="pAv" style="cursor:pointer"></div><div style="color:var(--muted);font-size:12px">rasmni oʻzgartirish uchun bosing</div>
+    <h2 id="pName" style="margin:8px 0 0"></h2><div id="pUser" style="color:var(--brand);cursor:pointer"></div><div id="pBio" style="margin-top:6px;white-space:pre-wrap"></div>
+    <div class="bal" id="pCoin" style="margin-top:10px">B-Coin: 0</div><input type="file" id="pFile" accept="image/*" class="hide"></div>
+    <button class="btn" id="pEdit">✏️ Profilni tahrirlash</button>
+    <div class="grid"><button class="btn ghost" id="pSpin">⭐ Kunlik bonus</button><button class="btn ghost" id="pGreet">🖼️ Tabrik</button><button class="btn ghost" id="pQr">▦ QR-kod</button><button class="btn ghost" id="pInv">🎁 Taklif qilish</button></div>
+    <div class="card" style="text-align:center"><div style="color:var(--muted);font-size:13px">Taklif kodingiz</div><b id="pRef" style="font-size:18px"></b></div>`;
+  const paint = () => {
+    $("#pAv").innerHTML = avHtml(profile.photo, uname, "pbig"); $("#pName").innerHTML = nameHtml(profile.displayName || uname, uname);
+    $("#pUser").textContent = "@" + uname; $("#pBio").textContent = profile.bio || ""; $("#pCoin").textContent = "B-Coin: " + (profile.bcoin || 0); $("#pRef").textContent = uname;
+  };
+  paint(); subs.push(onSnapshot(doc(db, "users", me.uid), d => { if (d.exists() && $("#pAv")) paint(); }));
+  $("#pAv").onclick = () => $("#pFile").click();
+  $("#pFile").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await updateDoc(doc(db, "users", me.uid), { photo: await encodeProfile(f) }); } catch (x) { toast("Rasm saqlanmadi: " + errMsg(x)); } };
+  $("#pSpin").onclick = pSpin; $("#pGreet").onclick = pGreeting; $("#pQr").onclick = pQr;
+  $("#pInv").onclick = async () => {
+    const text = "Super App ilovasiga qo'shiling! Ro'yxatdan o'tishda taklif kodi: " + uname;
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { return; } }
+    try { await navigator.clipboard.writeText(text); toast("Nusxalandi"); } catch (e) { prompt("Nusxalang:", text); }
+  };
+  $("#pEdit").onclick = () => {
+    const m = modal(`<h3>Profilni tahrirlash</h3><input id="eN" placeholder="Ism" maxlength="40"><textarea id="eB" placeholder="Oʻzingiz haqingizda (3 qatorgacha)" maxlength="200" rows="3"></textarea><button class="btn" id="eOk">Saqlash</button>`);
+    $("#eN", m).value = profile.displayName || ""; $("#eB", m).value = profile.bio || "";
+    $("#eOk", m).onclick = async () => {
+      const bio = $("#eB", m).value.split("\n").slice(0, 3).join("\n").trim();
+      try { await updateDoc(doc(db, "users", me.uid), { displayName: $("#eN", m).value.trim(), bio }); m.close(); } catch (e) { toast("Saqlanmadi: " + errMsg(e)); }
+    };
+  };
+  $("#pUser").onclick = () => {
+    const m = modal(`<h3>Usernameni oʻzgartirish</h3><input id="uN" placeholder="Yangi username (a-z, 0-9, _)"><button class="btn" id="uOk">Saqlash</button>`);
+    $("#uN", m).value = uname;
+    $("#uOk", m).onclick = async () => {
+      const next = $("#uN", m).value.trim().toLowerCase(); if (next === uname) { m.close(); return; }
+      if (!validName(next)) { toast("Username 3-20 belgi: a-z, 0-9, _"); return; }
+      const newRef = doc(db, "usernames", next), oldRef = doc(db, "usernames", uname), uRef = doc(db, "users", me.uid);
+      try {
+        await runTransaction(db, async tr => {
+          if ((await tr.get(newRef)).exists()) throw new Error("Username band");
+          const n = { uid: me.uid }; if (me.email) n.email = me.email;
+          tr.set(newRef, n); tr.delete(oldRef); tr.update(uRef, { username: next, usernameLower: next });
+        });
+        m.close(); toast("Username yangilandi: @" + next); $("#dName").innerHTML = nameHtml("@" + next, next);
+      } catch (e) { toast("Username band yoki xatolik: " + errMsg(e)); }
+    };
+  };
+  claimReferrals();
+}
+async function claimReferrals() {
+  try {
+    const s = await getDocs(query(collection(db, "referrals"), where("inviterUid", "==", me.uid), where("claimed", "==", false)));
+    for (const d of s.docs) {
+      const b = writeBatch(db); b.update(doc(db, "users", me.uid), { bcoin: increment(50), lastRefClaim: d.id }); b.update(d.ref, { claimed: true });
+      await b.commit(); toast("Doʻstingiz qoʻshildi: +50 B-Coin");
+    }
+  } catch (e) { }
+}
+
+/* ====== SPIN ====== */
+const PRIZES = [5, 10, 15, 20, 25, 50, 100, 10], WEIGHTS = [22, 20, 16, 12, 8, 4, 1, 17];
+const WCOL = ["#6C4CF1", "#00B8D4", "#FF6B6B", "#FFB300", "#00BFA5", "#F857A6", "#3D5AFE", "#8E24AA"];
+function pSpin() {
+  const p = openPage("Kunlik bonus", `<div class="bd" style="text-align:center"><div class="bal" id="sBal">B-Coin: 0</div><div class="wheelbox"><div class="ptr"></div><canvas id="wheel" width="640" height="640"></canvas></div><div id="sStat" style="margin:10px 0;color:var(--muted)"></div><button class="btn" id="sGo">Aylantirish</button></div>`);
+  const cv = $("#wheel", p), g = cv.getContext("2d"), n = PRIZES.length, sw = Math.PI * 2 / n;
+  for (let i = 0; i < n; i++) {
+    const a0 = -Math.PI / 2 + i * sw; g.beginPath(); g.moveTo(320, 320); g.arc(320, 320, 312, a0, a0 + sw); g.closePath(); g.fillStyle = WCOL[i]; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 3; g.stroke();
+    g.save(); g.translate(320, 320); g.rotate(a0 + sw / 2); g.fillStyle = "#fff"; g.font = "bold 44px system-ui"; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(PRIZES[i], 280, 0); g.restore();
+  }
+  g.beginPath(); g.arc(320, 320, 34, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
+  let last = null, spinning = false, rot = 0;
+  const rem = () => last ? Math.max(0, last.getTime() + 864e5 - Date.now()) : 0;
+  const upd = () => {
+    if (spinning || !pageEl) return; const r = rem(), b = $("#sGo", p), s = $("#sStat", p); if (!b) return;
+    if (r <= 0) { b.disabled = false; s.textContent = "Bugungi bonus tayyor!"; }
+    else { b.disabled = true; const t = Math.floor(r / 1000), f = x => String(x).padStart(2, "0"); s.textContent = `Keyingi aylantirish: ${f(Math.floor(t / 3600))}:${f(Math.floor(t % 3600 / 60))}:${f(t % 60)}`; }
+  };
+  pageSubs.push(onSnapshot(doc(db, "users", me.uid), d => { if (!d.exists()) return; $("#sBal", p).textContent = "B-Coin: " + (d.data().bcoin || 0); last = dt(d.data().lastSpin); upd(); }));
+  const iv = setInterval(upd, 1000); pageSubs.push(() => clearInterval(iv));
+  $("#sGo", p).onclick = async () => {
+    if (spinning || rem() > 0) return; spinning = true; $("#sGo", p).disabled = true;
+    let r = Math.random() * WEIGHTS.reduce((a, b) => a + b), idx = 0;
+    for (let i = 0; i < n; i++) { r -= WEIGHTS[i]; if (r < 0) { idx = i; break; } }
+    const prize = PRIZES[idx];
+    try { await updateDoc(doc(db, "users", me.uid), { bcoin: increment(prize), lastSpin: serverTimestamp() }); }
+    catch (e) { spinning = false; upd(); toast("Bonus berilmadi: " + errMsg(e)); return; }
+    const center = (idx + .5) * 360 / n; rot = rot - (rot % 360) + 360 * 6 + (360 - center);
+    cv.style.transform = `rotate(${rot}deg)`;
+    setTimeout(() => { spinning = false; upd(); const m = modal(`<h3>Tabriklaymiz!</h3><p>Siz +${prize} B-Coin yutdingiz 🎉</p><button class="btn">OK</button>`); $(".btn", m).onclick = m.close; }, 4600);
+  };
+}
+
+/* ====== TABRIK GENERATORI ====== */
+const PAL = [["#6C4CF1", "#00B8D4"], ["#FF6B6B", "#FFB86B"], ["#00BFA6", "#3D5AFE"], ["#F857A6", "#FF5858"], ["#232526", "#414345"]];
+const TITLES = ["Tug‘ilgan kuningiz muborak!", "Bayramingiz muborak!", "Aziz do‘stim!"];
+const POEMS = [
+  ["{ism}, tavallud kuning muborak bo‘lsin!\nOrzularing barchasi ushalsin,\nHar kuning quvonch-la o‘tsin,\nQalbing doim nurga to‘lsin.", "Aziz {ism}, bugun sening kuning,\nShodlik bilan to‘lsin uying.\nUmring uzoq, baxting bor bo‘lsin,\nYuzing doim kulib tursin.", "{ism}, yoshing ulg‘ayib borsin,\nIshlaring hamisha yurishsin.\nSog‘lik, baxt va omad yor bo‘lsin,\nTug‘ilgan kuning muborak bo‘lsin!"],
+  ["{ism}, bayramingiz muborak bo‘lsin!\nUyingizga baraka kirsin,\nDasturxoningiz to‘kin bo‘lsin,\nQalbingizga xotirjamlik kirsin.", "Aziz {ism}, ayyom qutlug‘ bo‘lsin,\nOilangiz bilan shod bo‘lsin,\nDuolaringiz ijobat bo‘lsin,\nUmringiz farovon bo‘lsin."],
+  ["{ism}, sen kabi do‘st topilmas,\nSen bilan qayg‘u ham bilinmas.\nDo‘stligimiz mustahkam bo‘lsin,\nDoim yonimda yurgin, {ism}.", "{ism}, do‘st degani kamdan-kam,\nSen bilan hayot ham shirin, ham.\nSeni deb duo qilaman har kun,\nBaxting bo‘lsin doim sarbaland."]];
+function wrap(g, text, maxW) {
+  const out = [];
+  for (const para of text.split("\n")) { let line = ""; for (const w of para.split(" ")) { const t = line ? line + " " + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } out.push(line); }
+  return out;
+}
+function pGreeting() {
+  const p = openPage("Tabrik va sher", `<div class="bd"><input id="gName" placeholder="Ism"><div class="chips" id="gCh"><div class="chip on" data-c="0">Tugʻilgan kun</div><div class="chip" data-c="1">Bayram</div><div class="chip" data-c="2">Doʻstlik</div></div><div class="chips" id="gSw"></div><button class="btn" id="gMk">Yaratish</button><canvas id="gCv" class="out hide" width="1080" height="1350"></canvas><div id="gAct" class="hide"><button class="btn" id="gSave">⬇️ Saqlash</button><button class="btn ghost" id="gShare">↗️ Ulashish</button></div></div>`);
+  let cat = 0, pal = 0;
+  const sw = () => { $("#gSw", p).innerHTML = PAL.map((c, i) => `<div class="sw ${i === pal ? "on" : ""}" data-i="${i}" style="background:linear-gradient(135deg,${c[0]},${c[1]})"></div>`).join(""); };
+  sw();
+  $("#gCh", p).onclick = e => { const c = e.target.closest(".chip"); if (!c) return; cat = +c.dataset.c; $$(".chip", p).forEach(x => x.classList.toggle("on", x === c)); };
+  $("#gSw", p).onclick = e => { const s = e.target.closest(".sw"); if (s) { pal = +s.dataset.i; sw(); } };
+  $("#gMk", p).onclick = () => {
+    const name = $("#gName", p).value.trim(); if (!name) { toast("Ismni kiriting"); return; }
+    const arr = POEMS[cat], poem = arr[Math.floor(Math.random() * arr.length)].replaceAll("{ism}", name);
+    const cv = $("#gCv", p), g = cv.getContext("2d"), W = 1080, H = 1350;
+    const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, PAL[pal][0]); gr.addColorStop(1, PAL[pal][1]); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(255,255,255,.13)"; [[W * .9, H * .08, 260], [W * .05, H * .95, 320], [W * .85, H * .9, 120]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); });
+    g.fillStyle = "rgba(255,255,255,.15)"; g.beginPath(); g.roundRect(70, 200, W - 140, H - 400, 56); g.fill();
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "top";
+    g.font = "bold 68px system-ui,sans-serif"; let y = 270; for (const l of wrap(g, TITLES[cat], W - 220)) { g.fillText(l, W / 2, y); y += 82; }
+    y += 50; g.font = "54px system-ui,sans-serif"; for (const l of wrap(g, poem, W - 240)) { g.fillText(l, W / 2, y); y += 72; }
+    g.fillStyle = "rgba(255,255,255,.8)"; g.font = "36px system-ui,sans-serif"; g.textBaseline = "alphabetic"; g.fillText("Super App", W / 2, H - 110);
+    cv.classList.remove("hide"); $("#gAct", p).classList.remove("hide");
+  };
+  $("#gSave", p).onclick = () => saveCanvas($("#gCv", p), "tabrik_" + Date.now());
+  $("#gShare", p).onclick = () => shareCanvas($("#gCv", p), "tabrik_" + Date.now());
+}
+
+/* ====== QR ====== */
+function pQr() {
+  const p = openPage("QR-kod", `<div class="bd"><textarea id="qT" placeholder="Matn yoki havola kiriting"></textarea><button class="btn" id="qMk">QR yaratish</button><canvas id="qCv" class="out hide" style="max-width:340px;display:block;margin:10px auto"></canvas><div id="qAct" class="hide"><button class="btn" id="qSave">⬇️ Saqlash</button><button class="btn ghost" id="qShare">↗️ Ulashish</button></div>
+  <div class="lbl">// skaner</div><button class="btn ghost" id="qScan">📷 Kamera bilan skanerlash</button><input type="file" id="qF" accept="image/*" class="hide"><button class="btn ghost" id="qImg">🖼️ Rasmdan oʻqish</button><video id="qV" class="hide" playsinline muted></video></div>`);
+  $("#qMk", p).onclick = () => {
+    const t = $("#qT", p).value.trim(); if (!t) { toast("Matn yoki havola kiriting"); return; }
+    try {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+      const q = qrcode(0, "M"); q.addData(t); q.make(); const n = q.getModuleCount(), m = 2, cell = Math.floor(768 / (n + m * 2)), S = cell * (n + m * 2);
+      const cv = $("#qCv", p); cv.width = cv.height = S; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, S, S); g.fillStyle = "#000";
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect((c + m) * cell, (r + m) * cell, cell, cell);
+      cv.classList.remove("hide"); $("#qAct", p).classList.remove("hide");
+    } catch (e) { toast("QR yaratilmadi: " + errMsg(e)); }
+  };
+  $("#qSave", p).onclick = () => saveCanvas($("#qCv", p), "qr_" + Date.now());
+  $("#qShare", p).onclick = () => shareCanvas($("#qCv", p), "qr_" + Date.now());
+  const result = v => {
+    const m = modal(`<h3>Skaner natijasi</h3><p style="word-break:break-all;white-space:pre-wrap">${esc(v)}</p>${/^https?:\/\//i.test(v) ? '<button class="btn" id="o">Ochish</button>' : ""}<button class="btn ghost" id="c">Nusxalash</button><button class="btn ghost" id="x">Yopish</button>`);
+    $("#o", m)?.addEventListener("click", () => window.open(v, "_blank", "noopener"));
+    $("#c", m).onclick = async () => { try { await navigator.clipboard.writeText(v); toast("Nusxalandi"); } catch (e) { prompt("Nusxalang:", v); } };
+    $("#x", m).onclick = m.close;
+  };
+  let stream = null, raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); stream = null; $("#qV", p)?.classList.add("hide"); };
+  pageSubs.push(stop);
+  $("#qScan", p).onclick = async () => {
+    if (stream) { stop(); return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      const v = $("#qV", p); v.srcObject = stream; v.classList.remove("hide"); await v.play();
+      const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+      const tick = () => {
+        if (!stream) return;
+        if (v.readyState === v.HAVE_ENOUGH_DATA) {
+          c.width = v.videoWidth; c.height = v.videoHeight; g.drawImage(v, 0, 0);
+          const r = jsQR(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+          if (r && r.data) { stop(); result(r.data); return; }
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch (e) { stop(); toast("Kamera ochilmadi: " + errMsg(e)); }
+  };
+  $("#qImg", p).onclick = () => $("#qF", p).click();
+  $("#qF", p).onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try {
+      const i = await loadImg(f), c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d"); g.drawImage(i, 0, 0);
+      const r = jsQR(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height); r ? result(r.data) : toast("QR topilmadi");
+    } catch (x) { toast(errMsg(x)); }
+  };
+}
+</script>
+</body>
+</html>
